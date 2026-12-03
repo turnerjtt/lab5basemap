@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New River Headwaters Basemap</title>
+
+  <!-- Mapbox.js (Leaflet + Mapbox plugin) -->
+  <script src="https://api.mapbox.com/mapbox.js/v3.3.1/mapbox.js"></script>
+  <link href="https://api.mapbox.com/mapbox.js/v3.3.1/mapbox.css" rel="stylesheet">
+
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #F4F1EA; }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    #title {
+      position: absolute; top: 12px; left: 56px; z-index: 1000;
+      background: rgba(244, 241, 234, 0.92);
+      border-left: 5px solid #2E86AB;
+      padding: 8px 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #2B3A42;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #title h1 { margin: 0; font-size: 18px; }
+    #title p  { margin: 2px 0 0; font-size: 12px; font-style: italic; color: #1B5E80; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="title">
+    <h1>New River Headwaters</h1>
+    <p>A watershed basemap of the South Fork New River &mdash; Boone to Todd, NC</p>
+  </div>
+
+  <script>
+    // 1. create the map object.
+    L.mapbox.accessToken = 'YOUR_MAPBOX_PUBLIC_TOKEN';
+    var map = L.mapbox.map('map', null, { minZoom: 8, maxZoom: 18 })
+      // Centered on the South Fork New River between Boone and Todd, NC
+      .setView([36.27, -81.62], 12)
+      .addLayer(L.mapbox.styleLayer('mapbox://styles/joshuatt4901/cmw34d32h01hg01qp1y6wg8ow'));
+  </script>
+</body>
+</html>
